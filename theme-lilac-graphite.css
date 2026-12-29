@@ -1,6 +1,6 @@
 /* Lilac Graphite • Forgejo 16
    Keep this file beside the built-in themes at the public /assets/css/ URL.
-   Forgejo Dark supplies syntax, diffs, status colors and dark-mode behavior. */
+   Forgejo Dark supplies diffs, status colors and dark-mode behavior. */
 @import url("./theme-forgejo-dark.css");
 
 :root {
@@ -19,6 +19,11 @@
   --lg-sidebar-width: 248px;
   --lg-panel-padding: clamp(1rem, 1.65vw, 1.6rem);
   --lg-row-padding: .85rem;
+  --lg-action-height: 36px;
+  --lg-action-font: .92857143rem;
+  --lg-badge-height: 1.5rem;
+  --lg-badge-font: .857143rem;
+  --lg-issue-inset: clamp(.7rem, 1.45vw, 1.4rem);
   --lg-control-radius: 9px;
   --lg-panel-radius: 14px;
   --lg-dialog-radius: 18px;
@@ -140,10 +145,26 @@
   --color-tooltip-text: var(--lg-text);
 
   /* Code, reviews, project boards and Actions logs */
-  --color-code-bg: var(--lg-sidebar);
-  --color-markup-code-block: var(--lg-sidebar);
+  --tn-bg: #1a1b26;
+  --tn-fg: #a9b1d6;
+  --tn-name: #c0caf5;
+  --tn-keyword: #bb9af7;
+  --tn-function: #7aa2f7;
+  --tn-builtin: #0db9d7;
+  --tn-property: #7dcfff;
+  --tn-constant: #ff9e64;
+  --tn-string: #9ece6a;
+  --tn-operator: #89ddff;
+  --tn-key: #73daca;
+  --tn-tag: #f7768e;
+  --tn-regex: #b4f9f8;
+  --tn-parameter: #e0af68;
+  /* Lift Tokyo Night's subdued comments for Forgejo's small code font. */
+  --tn-comment: color-mix(in srgb, #51597d 52%, var(--tn-name));
+  --color-code-bg: var(--tn-bg);
+  --color-markup-code-block: var(--tn-bg);
   --color-markup-code-inline: var(--steel-650);
-  --color-editor-line-highlight: var(--lg-selected);
+  --color-editor-line-highlight: #1e202e;
   --color-expand-button: var(--steel-650);
   --color-project-board-bg: var(--steel-850);
   --color-console-bg: var(--lg-sidebar);
@@ -184,7 +205,64 @@
 }
 
 .repo-header .flex-item .flex-item-main {
-  flex: 1 1 auto;
+  flex: 0 1 max-content;
+}
+
+/* Keep visibility and repository attributes together beside the name. */
+.repo-header .flex-item-trailing {
+  flex: 0 0 auto;
+  max-width: 45%;
+}
+
+.repo-header .flex-item .flex-item-trailing,
+.flex-item-title > span:has(> .ui.label) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.repo-header .flex-item-trailing > :is(.ui.label, .repo-icon),
+.flex-item-title > .ui.label,
+.flex-item-title > span > .ui.label,
+.org-visibility .ui.horizontal.label,
+.organization.members h3 > .ui.label,
+.repo-search-result .file > .ui.basic.label,
+.admin-setting-content td > span.ui.basic.label,
+.ui.label.role-label,
+.ui.label:is(#agit-label, #editable-label) {
+  min-height: var(--lg-badge-height);
+  padding: .12rem .58rem;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-primary-alpha-10);
+  box-shadow: inset 0 0 0 1px var(--color-primary-alpha-20);
+  color: var(--lg-lilac);
+  font-size: var(--lg-badge-font);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+
+.organization .head .ui.header .org-visibility .label,
+.repository .head .ui.header .org-visibility .label {
+  margin-block: 0;
+  vertical-align: middle;
+}
+
+.repo-header .flex-item-trailing > .repo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-badge-height);
+  padding: 0;
+}
+
+.repo-header .flex-item-trailing > .repo-icon .svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .flex-list > .flex-item {
@@ -211,14 +289,6 @@ body {
   background: var(--lg-selected);
   color: var(--lg-lilac);
   font-weight: var(--font-weight-semibold);
-}
-
-.secondary-nav .ui.secondary.pointing.menu .overflow-menu-items > .active.item {
-  color: var(--lg-lilac);
-  border-bottom-color: currentColor;
-  background-color: var(--lg-selected);
-  border-start-start-radius: var(--lg-control-radius);
-  border-start-end-radius: var(--lg-control-radius);
 }
 
 .flex-container-nav > .ui.vertical.menu {
@@ -277,6 +347,414 @@ form input[type=checkbox]:checked::after {
   outline-offset: -2px;
 }
 
+/* One height for the two generations of Forgejo controls. Use a minimum
+   so long translations can wrap. Keep each counter an independent link. */
+@media (pointer: coarse) {
+  :root { --lg-action-height: 40px; }
+}
+
+.page-content :is(.repo-buttons, .repo-button-row, .file-actions, .org-header,
+                  #profile-avatar-card, .list-header, #repo-search-form) {
+  --button-min-height: var(--lg-action-height);
+  --button-spacing: .5rem;
+}
+
+.repo-header {
+  align-items: center;
+  row-gap: .85rem;
+  margin-block: .35rem .7rem;
+}
+
+.repo-header .flex-item-title {
+  /* The owner and name share one line box, including Forgejo's inline slash. */
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.repo-header .flex-item-title > a:first-child {
+  margin-inline-end: .35rem;
+}
+
+.repo-header .flex-item-title > a:last-child {
+  margin-inline-start: .35rem;
+}
+
+.repo-header .flex-item-leading,
+.repository-summary .item > .svg {
+  color: var(--lg-lilac);
+}
+
+/* Fomantic sets button size with repeated .ui selectors, and hard-codes
+   30px on repository controls. Scope those overrides to toolbar children. */
+.page-content.repository :is(.repo-buttons, .repo-button-row, .file-actions) .ui.button:not(.labeled),
+.page-content .repo-buttons .ui.labeled.button,
+.page-content .repo-buttons .ui.labeled.button > .label,
+.list-header-issues > .button,
+.page-content .org-header .button,
+#profile-avatar-card .actions .button,
+.organization.profile .column > .center.aligned > .button,
+.page-content :is(.org-header, #profile-avatar-card) details.dropdown > summary,
+.explore .list-header details.dropdown > summary,
+#repo-search-form > .ui.dropdown.item,
+:is(.code-search, #repo-search-form, .explore .list-header, .list-header-issues) .ui.action.input > :is(input, .button, .selection),
+.repository .repo-button-row .clone-panel > input {
+  box-sizing: border-box;
+  min-height: var(--lg-action-height);
+  height: auto;
+  font-size: var(--lg-action-font);
+  line-height: 1.25;
+  padding-block: 0;
+  gap: .4rem;
+}
+
+.page-content .repo-buttons .ui.labeled.button {
+  gap: 0;
+  border-radius: var(--lg-control-radius);
+}
+
+.repo-buttons .ui.labeled.button > .ui.button {
+  padding-inline: .8rem;
+  border-radius: var(--lg-control-radius) 0 0 var(--lg-control-radius);
+}
+
+.repo-buttons .ui.labeled.button > .ui.basic.label {
+  background: var(--lg-surface);
+  color: var(--color-text-light-2);
+  font-variant-numeric: tabular-nums;
+  padding-inline: .7rem;
+  border-radius: 0 var(--lg-control-radius) var(--lg-control-radius) 0;
+}
+
+.repo-buttons .ui.labeled.button > .ui.basic.label:hover,
+.repo-buttons details[open] > summary.ui.button > .button {
+  background: var(--lg-selected);
+  color: var(--lg-lilac);
+}
+
+.repo-buttons > .ui.button:not(.labeled),
+.repo-button-row .button-sequence .ui.button,
+.org-header .button,
+.list-header-issues > .button,
+#profile-avatar-card .actions .button {
+  border-radius: var(--lg-control-radius);
+}
+
+.list-header-issues > .switch {
+  --border-radius: var(--lg-control-radius);
+  --switch-item-min-height: calc(var(--lg-action-height) - 2px);
+  font-size: var(--lg-action-font);
+}
+
+.repo-button-row {
+  margin-block: 1rem;
+  gap: .7rem;
+}
+
+.repo-button-row .clone-panel {
+  --border-radius: var(--lg-control-radius);
+}
+
+.repo-button-row .clone-panel input {
+  text-overflow: ellipsis;
+}
+
+.repo-button-row .button-sequence .ui.button:not(.dropdown) {
+  padding-inline: .85rem !important;
+}
+
+.page-content .repo-buttons > .ui.button:not(.labeled),
+.repo-button-row .button-sequence .ui.button:is(#new-pull-request, .icon),
+.repo-button-row .clone-panel > .ui.icon.button,
+:is(.code-search, #repo-search-form, .explore .list-header, .list-header-issues) .action.input > .ui.icon.button,
+.page-content :is(.org-header, #profile-avatar-card) details.dropdown > summary {
+  min-width: var(--lg-action-height);
+  padding-inline: 0 !important;
+}
+
+/* Keep clone, search and file actions joined without clipping dropdowns. */
+:is(.code-search, #repo-search-form, .explore .list-header, .list-header-issues) .ui.action.input > input[type=search] {
+  flex: 1 1 0;
+  min-width: 0;
+  border-start-start-radius: var(--lg-control-radius);
+  border-end-start-radius: var(--lg-control-radius);
+}
+
+:is(.code-search, #repo-search-form, .explore .list-header, .list-header-issues) .ui.action.input > .ui.button:last-child,
+.file-actions .ui.buttons > .button:is(:last-child, :has(+ .tw-hidden:last-child)) {
+  border-start-end-radius: var(--lg-control-radius);
+  border-end-end-radius: var(--lg-control-radius);
+}
+
+.repository .non-diff-file-content .file-header {
+  gap: .5rem;
+  padding-block: .55rem;
+}
+
+.file-actions {
+  row-gap: .45rem;
+  min-width: 0;
+}
+
+.file-actions .ui.buttons {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.file-actions .ui.buttons > .button {
+  padding-inline: .75rem;
+  border-radius: 0;
+}
+
+.file-actions .ui.buttons > .button:first-child {
+  border-start-start-radius: var(--lg-control-radius);
+  border-end-start-radius: var(--lg-control-radius);
+}
+
+.file-actions .btn-octicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--lg-action-height);
+  min-height: var(--lg-action-height);
+  border-radius: var(--lg-control-radius);
+}
+
+.file-actions .btn-octicon:not(.disabled):hover {
+  background: var(--color-hover);
+}
+
+.repository .repository-summary #language-stats:not([open]) stats-bar {
+  --stats-bar-height: .5rem;
+  border-radius: 0 0 var(--lg-panel-radius) var(--lg-panel-radius);
+}
+
+.repository .repository-summary.ui.segments > .ui.segment.repository-menu {
+  border-radius: var(--lg-panel-radius);
+  padding: .3rem;
+}
+
+.repository .repository-summary .repository-menu .item {
+  height: auto;
+  min-height: var(--lg-action-height);
+}
+
+.repository .repository-summary .repository-menu a.item:hover {
+  background: var(--color-hover);
+}
+
+/* Keep the native overflow-menu and its horizontal scrolling behavior. */
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.secondary.pointing.menu > .overflow-menu-items {
+  align-items: center;
+  gap: .25rem;
+  padding-block: .5rem;
+}
+
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.secondary.pointing.menu > .overflow-menu-items > .item {
+  align-self: center;
+  gap: .45rem;
+  white-space: nowrap;
+  border: 0;
+  border-radius: var(--lg-control-radius) !important;
+  min-height: var(--lg-action-height);
+  height: auto;
+  padding: .45rem .8rem !important;
+  font-size: var(--lg-action-font);
+  font-weight: var(--font-weight-medium);
+}
+
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.secondary.pointing.menu .overflow-menu-items > .active.item {
+  color: var(--lg-lilac);
+  background: var(--lg-selected);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: inset 0 0 0 1px var(--color-primary-alpha-10);
+}
+
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.menu .overflow-menu-items > .item > .svg {
+  margin-inline-end: 0;
+}
+
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.menu .overflow-menu-items > .item > .ui.label:not(.floating),
+.ui.pull.tabular.menu > .item > .ui.small.label {
+  justify-content: center;
+  min-width: var(--lg-badge-height);
+  min-height: var(--lg-badge-height);
+  margin: 0 !important;
+  padding: .1rem .42rem;
+  border-radius: var(--border-radius-full);
+  background: #ffffff10;
+  color: var(--lg-muted);
+  font-size: var(--lg-badge-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+:where(.repository .secondary-nav, .organization, .user.profile, .explore)
+overflow-menu.ui.menu .overflow-menu-items > .active.item > .ui.label:not(.floating),
+.ui.pull.tabular.menu > .active.item > .ui.small.label {
+  background: var(--color-primary-alpha-20);
+  color: var(--lg-text);
+}
+
+.ui.pull.tabular.menu > .item > .ui.small.label {
+  margin-inline-start: .45rem !important;
+}
+
+/* Organization and user overviews, directory search and repository lists. */
+.page-content.organization #org-info {
+  min-width: 0;
+  gap: .4rem;
+}
+
+.page-content.organization #org-info .org-header {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.page-content.organization #org-info .org-title {
+  gap: .4rem .6rem;
+}
+
+.page-content.organization #org-info .org-title h1 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -.025em;
+}
+
+.organization.profile .column > .center.aligned:has(> .button) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .35rem;
+}
+
+#profile-avatar-card,
+.user-cards .card {
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-shadow);
+}
+
+#profile-avatar-card #profile-avatar {
+  background: linear-gradient(165deg, var(--color-primary-alpha-10), transparent 75%);
+  border-radius: var(--lg-panel-radius) var(--lg-panel-radius) 0 0;
+}
+
+#profile-avatar-card .username {
+  color: var(--lg-muted);
+}
+
+#repo-search-form {
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: .55rem;
+}
+
+#repo-search-form > .ui.input {
+  min-width: min(100%, 13rem);
+}
+
+#repo-search-form > .ui.dropdown.item,
+.explore .list-header details.dropdown > summary,
+.page-content :is(.org-header, #profile-avatar-card) details.dropdown > summary {
+  background: var(--color-button);
+  border: 1px solid var(--color-light-border);
+  border-radius: var(--lg-control-radius);
+  color: var(--color-text-light);
+}
+
+#repo-search-form > .ui.dropdown.item:is(.active, :hover),
+.page-content :is(.org-header, #profile-avatar-card, .list-header) details.dropdown > summary:hover {
+  background: var(--color-hover);
+  color: var(--lg-text);
+}
+
+:is(.profile, .explore) .filter.menu ~ .flex-list,
+.explore.users .ui.container > .flex-list {
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-panel-radius);
+  background: var(--lg-surface);
+  box-shadow: var(--lg-shadow);
+}
+
+:is(.profile, .explore) .filter.menu ~ .flex-list > .flex-item,
+.explore.users .ui.container > .flex-list > .flex-item {
+  margin-inline: var(--lg-panel-padding);
+  padding-block: 1.15rem;
+  gap: .9rem;
+}
+
+:is(.profile, .explore) .flex-list .flex-item-main {
+  row-gap: .3rem;
+}
+
+.explore.users .flex-item-body {
+  column-gap: .9rem;
+}
+
+@media (max-width: 767.98px) {
+  .page-content.organization #org-info .org-header {
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .org-header > .button-sequence {
+    margin-inline-start: 0 !important;
+    white-space: normal !important;
+  }
+
+  .page-content.organization .org-avatar {
+    max-width: 16vw;
+    max-height: 16vw;
+  }
+
+  .repo-button-row > :has(> .clone-panel),
+  .repo-button-row .clone-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .repository .clone-panel #repo-clone-url {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .file-actions .ui.buttons:not(.icon) {
+    flex-basis: 100%;
+    margin-inline-end: 0 !important;
+  }
+
+  .file-actions .ui.buttons > .button {
+    padding-inline: .55rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .repo-button-row > .button-sequence {
+    column-gap: .25rem;
+  }
+
+  .repo-buttons .ui.labeled.button > :is(.ui.button, .ui.basic.label) {
+    padding-inline: .5rem;
+  }
+
+  .repo-button-row .button-sequence .ui.button:not(.dropdown) {
+    padding-inline: .45rem !important;
+  }
+
+  #repo-search-form > .ui.input {
+    min-width: 100%;
+  }
+
+  #repo-search-form > .ui.dropdown.item {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 /* Panels, settings and file lists. Round only the outside of attached stacks. */
 .ui.segment:not(.attached, .basic, .segments > *),
 .ui.segments,
@@ -333,6 +811,219 @@ form input[type=checkbox]:checked::after {
   --border-radius: var(--lg-panel-radius);
 }
 
+/* Use Forgejo's own colors and keep both halves of a scoped label joined. */
+.labels-list {
+  gap: .35rem;
+}
+
+.labels-list > a {
+  display: inline-flex;
+  min-width: 0;
+}
+
+:is(.labels-list, .issue-label-list, .label-filter, .select-label, .issue-action) .ui.label {
+  min-height: var(--lg-badge-height);
+  font-size: var(--lg-badge-font);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  padding: .12rem .58rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(.labels-list, .issue-label-list, .label-filter, .select-label, .issue-action)
+.ui.label:not(.scope-left, .scope-right) {
+  border-radius: var(--border-radius-full);
+}
+
+.ui.label.issue-state-label {
+  --border-radius-medium: var(--border-radius-full);
+  font-size: var(--lg-action-font) !important;
+  padding: .35rem .7rem !important;
+}
+
+.ui.label.scope-left {
+  border-start-start-radius: var(--border-radius-full);
+  border-end-start-radius: var(--border-radius-full);
+}
+
+.ui.label.scope-right {
+  border-start-end-radius: var(--border-radius-full);
+  border-end-end-radius: var(--border-radius-full);
+}
+
+/* Issues and pull requests share a list across repositories and dashboards.
+   Keep both toolbars in the flow so Forgejo can swap in the bulk actions. */
+.issue-list-toolbar:has(~ #issue-list) {
+  padding: .75rem var(--lg-issue-inset);
+  gap: .65rem;
+  border: 1px solid var(--lg-border);
+  border-bottom: 0;
+  border-radius: var(--lg-panel-radius) var(--lg-panel-radius) 0 0;
+  background: var(--lg-surface);
+  box-shadow: var(--lg-highlight);
+}
+
+.issue-list-toolbar :is(.issue-list-toolbar-left, .issue-list-toolbar-right) {
+  max-width: 100%;
+}
+
+.issue-list-toolbar .switch {
+  --switch-padding-inline: clamp(.4rem, 1.2vw, 1rem);
+  --switch-item-min-height: calc(var(--lg-action-height) - 2px);
+  font-size: var(--lg-action-font);
+  background: var(--lg-canvas);
+  border-color: var(--lg-border);
+  overflow-x: auto;
+}
+
+.issue-list-toolbar .switch > .item {
+  gap: .35rem;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-list-toolbar .switch > .active.item {
+  color: var(--lg-lilac);
+  outline-color: var(--color-primary-alpha-20);
+}
+
+#issue-list {
+  margin-top: 1rem;
+  background: color-mix(in srgb, var(--lg-surface) 52%, var(--lg-canvas));
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-shadow);
+}
+
+.issue-list-toolbar ~ #issue-list {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#issue-list > .flex-item {
+  padding: calc(var(--lg-row-padding) + .25rem) var(--lg-issue-inset);
+  gap: .75rem;
+  border-color: var(--lg-border);
+}
+
+#issue-list > .flex-item:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+#issue-list > .flex-item:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+@media (hover: hover) {
+  #issue-list > .flex-item:hover {
+    background: var(--color-primary-alpha-10);
+  }
+}
+
+#issue-list > .flex-item:has(.issue-checkbox:checked) {
+  background: var(--lg-selected);
+}
+
+#issue-list .flex-item-icon,
+#issue-list .flex-item-trailing {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: var(--lg-badge-height);
+}
+
+#issue-list .flex-item-main {
+  align-self: flex-start;
+  gap: .35rem;
+}
+
+#issue-list .flex-item-header {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: .7rem;
+}
+
+#issue-list .flex-item-title {
+  gap: .4rem .6rem;
+  font-size: 1.07rem;
+  line-height: 1.4;
+}
+
+#issue-list .labels-list {
+  margin-inline-start: 0 !important;
+}
+
+#issue-list .flex-item-trailing {
+  flex: 0 0 auto;
+  max-width: 30%;
+  font-size: var(--lg-action-font);
+  font-variant-numeric: tabular-nums;
+}
+
+#issue-list .issue-meta {
+  gap: .3rem .6rem;
+  color: var(--lg-muted);
+  font-size: var(--lg-action-font);
+}
+
+#issue-list .issue-meta .index {
+  font-weight: var(--font-weight-medium);
+  color: var(--lg-lilac);
+}
+
+#issue-list .issue-meta .branch {
+  min-width: 0;
+  padding-inline: .5rem;
+  background: var(--color-primary-alpha-10);
+  color: var(--lg-lilac);
+}
+
+#issue-list .issue-meta .branch > a {
+  display: flex;
+}
+
+@media (max-width: 767.98px) {
+  #issue-filters .issue-list-toolbar-right .filter.menu {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  #issue-filters .filter.menu > .dropdown.item {
+    flex: 1 0 30%;
+    justify-content: center;
+    padding-inline: .25rem;
+    font-size: var(--lg-action-font);
+  }
+
+  .issue-list-toolbar-left .switch {
+    flex-grow: 1;
+  }
+
+  .issue-list-toolbar .issue-list-toolbar-left {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .issue-list-toolbar .switch {
+    font-size: .857143rem;
+  }
+
+  #issue-list > .flex-item,
+  #issue-list .flex-item-header {
+    gap: .5rem;
+  }
+
+  #issue-list .issue-checkbox,
+  .issue-list-toolbar .issue-checkbox-all {
+    margin-inline-end: .5rem !important;
+  }
+}
+
 /* Issues, Markdown and code. Keep the editor's own size and scroll rules. */
 .repository.view.issue .comment-list .comment .comment-container {
   --border-radius: var(--lg-control-radius);
@@ -358,12 +1049,109 @@ form input[type=checkbox]:checked::after {
   border-inline-start-color: var(--color-primary-light-3);
 }
 
-.chroma :is(.c, .c1, .ch, .cm) {
-  color: var(--lg-muted);
+/* Tokyo Night (Enkia), adapted from the VS Code Night palette.
+   https://github.com/tokyo-night/tokyo-night-vscode-theme
+   Chroma uses the same classes in source, diffs and Markdown. Only color
+   tokens here so line selections and added/removed backgrounds survive. */
+.chroma,
+.CodeMirror:is(.cm-s-default, .cm-s-paper),
+.codemirror-container .cm-editor {
+  color: var(--tn-fg);
+}
+
+.markup pre.chroma > code {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.non-diff-file-content .file-view.code-view {
+  border-radius: 0 0 var(--lg-panel-radius) var(--lg-panel-radius);
+  padding-block: .6rem;
+}
+
+.chroma :is(.n, .nx, .nv, .vc, .vg, .vi, .vm, .nc, .nn, .py),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) .cm-variable {
+  color: var(--tn-name);
+}
+
+.chroma :is(.k, .kd, .kp, .kr, .ow, .sa),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-keyword, .cm-attribute) {
+  color: var(--tn-keyword);
+}
+
+.chroma :is(.kn, .na, .gh, .gu, .si, .se),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-property, .cm-header, .cm-meta) {
+  color: var(--tn-property);
+}
+
+.chroma :is(.nf, .fm, .nd),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) .cm-def {
+  color: var(--tn-function);
+}
+
+.chroma :is(.nb, .ni, .kt),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-builtin, .cm-variable-3, .cm-type) {
+  color: var(--tn-builtin);
+}
+
+.chroma :is(.kc, .no, .m, .mb, .mf, .mh, .mi, .mo, .il),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-number, .cm-atom) {
+  color: var(--tn-constant);
+}
+
+.chroma :is(.s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .dl, .cpf, .gi),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-string, .cm-quote) {
+  color: var(--tn-string);
+}
+
+.chroma :is(.o, .p, .cp),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-operator, .cm-bracket) {
+  color: var(--tn-operator);
+}
+
+.chroma :is(.nl, .ss, .ge, .gs),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-link, .cm-url) {
+  color: var(--tn-key);
+}
+
+.chroma :is(.bp, .nt, .ne, .gd, .gr, .gt, .err),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-tag, .cm-error) {
+  color: var(--tn-tag);
+}
+
+.chroma .sr,
+.CodeMirror:is(.cm-s-default, .cm-s-paper) .cm-string-2 {
+  color: var(--tn-regex);
+}
+
+.chroma .gp,
+.CodeMirror:is(.cm-s-default, .cm-s-paper) :is(.cm-variable-2, .cm-qualifier) {
+  color: var(--tn-parameter);
+}
+
+.chroma :is(.c, .c1, .ch, .cm, .cs),
+.CodeMirror:is(.cm-s-default, .cm-s-paper) .cm-comment {
+  color: var(--tn-comment);
+  font-style: italic;
+}
+
+.chroma :is(.go, .w) {
+  color: var(--tn-fg);
+}
+
+/* Forgejo 16 generates the live CodeMirror 6 token classes at runtime.
+   Use its stable editor hooks and leave generated selectors alone. */
+.codemirror-container .cm-editor {
+  --color-primary-light-3: #515c7e70;
+  --color-caret: var(--tn-name);
+}
+
+.codemirror-container .cm-editor :is(.cm-activeLine, .cm-activeLineGutter) {
+  background-color: var(--color-editor-line-highlight);
 }
 
 .CodeMirror .CodeMirror-selected {
-  background: var(--lg-selected) !important;
+  background: #515c7e70 !important;
 }
 
 /* Floating surfaces. Keep solid backgrounds unless blur is available. */

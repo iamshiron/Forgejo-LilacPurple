@@ -2,7 +2,7 @@
 
 A standalone dark theme for this Forgejo 16 service. The stylesheet imports the instance’s own Forgejo Dark over a relative URL. It has no build step or external dependencies.
 
-[Settings preview](lilac-graphite-previews/settings.png) · [Repository preview](lilac-graphite-previews/repository.png) · [Mobile preview](lilac-graphite-previews/repository-mobile.png)
+[Repository](lilac-graphite-previews/repository.png) · [Mobile](lilac-graphite-previews/repository-mobile.png) · [Issues](lilac-graphite-previews/issues.png) · [Pull requests on mobile](lilac-graphite-previews/pulls-mobile.png) · [Source code](lilac-graphite-previews/source.png) · [Organization](lilac-graphite-previews/organization.png) · [User profile](lilac-graphite-previews/profile.png) · [Settings](lilac-graphite-previews/settings.png)
 
 The previews use sample markup and the stylesheets from Forgejo 16.0.5.
 
@@ -21,6 +21,18 @@ Choose **Settings → Appearance → Theme → lilac-graphite** and save. Hard-r
 ## Customize
 
 Edit `theme-lilac-graphite.css` here and rerun the installer. The first block contains the palette, panel and control radii, page width, padding, fonts, blur and shadows. The native Forgejo variables below it control the components. The final sections cover layout and component-specific rules.
+
+Repository, organization and user actions share `--lg-action-height` and `--lg-action-font`. The default minimum height is 36px. The coarse-pointer media query raises it to 40px for touch controls.
+
+Use `--lg-badge-height` and `--lg-badge-font` to resize visibility badges, tab counts and issue labels together. Issue labels retain their project colors. Adjust `--lg-issue-inset` to change the horizontal padding of the issue and pull request rows and their toolbar.
+
+### Syntax highlighting
+
+The `--tn-*` variables adapt [Enkia’s Tokyo Night VS Code palette](https://github.com/tokyo-night/tokyo-night-vscode-theme/blob/master/themes/tokyo-night-color-theme.json) to Forgejo’s Chroma tokens in source views, Markdown code blocks and diffs. Comments are a little brighter for readability. Forgejo still controls added and removed line backgrounds.
+
+The theme also styles the classic CodeMirror editor. Forgejo 16 generates the live CodeMirror 6 editor’s token classes at runtime, so the stylesheet adjusts its canvas, active line and selection while retaining its built-in token colors.
+
+### Upgrades
 
 When upgrading Forgejo, check the Dark import, menus, editor and diffs. The first install records the available themes in `THEMES`. Add any newly shipped themes you want to expose after an upgrade to that list.
 

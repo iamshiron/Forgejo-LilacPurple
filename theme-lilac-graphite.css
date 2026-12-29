@@ -1,0 +1,423 @@
+/* Lilac Graphite • Forgejo 16
+   Keep this file beside the built-in themes at the public /assets/css/ URL.
+   Forgejo Dark supplies syntax, diffs, status colors and dark-mode behavior. */
+@import url("./theme-forgejo-dark.css");
+
+:root {
+  /* Palette */
+  --lg-lilac: #C5AFF5;
+  --lg-canvas: #1B1B20;
+  --lg-sidebar: #151519;
+  --lg-surface: #24242B;
+  --lg-text: #EFEDF4;
+  --lg-muted: #A7A4B0;
+  --lg-selected: #352D44;
+  --lg-border: #36353E;
+
+  /* Layout, type and materials. Use the OS fonts, including local fallbacks. */
+  --lg-content-width: 1344px;
+  --lg-sidebar-width: 248px;
+  --lg-panel-padding: clamp(1rem, 1.65vw, 1.6rem);
+  --lg-row-padding: .85rem;
+  --lg-control-radius: 9px;
+  --lg-panel-radius: 14px;
+  --lg-dialog-radius: 18px;
+  --lg-glass-opacity: 89%;
+  --lg-blur: 20px;
+  --lg-highlight: inset 0 1px 0 #ffffff09;
+  --lg-shadow: var(--lg-highlight), 0 3px 12px #00000017;
+  --lg-floating-shadow: var(--lg-highlight), 0 12px 40px #00000052, 0 2px 6px #00000029;
+  --fonts-proportional: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
+    "Segoe UI", "Noto Sans", "Noto Sans Hebrew", Roboto, "Helvetica Neue", Arial;
+  --font-weight-bold: 650;
+  --border-radius: 7px;
+  --border-radius-medium: var(--lg-control-radius);
+  --page-spacing: clamp(14px, 1.6vw, 24px);
+  --page-margin-x: clamp(10px, 2.5vw, 40px);
+  --button-padding-inline: 1.2rem;
+  --dropdown-box-shadow: var(--lg-floating-shadow);
+
+  /* Remap Dark's neutral scale once for secondary controls, labels, borders,
+     text, the timeline and other components that share it. */
+  --steel-900: var(--lg-sidebar);
+  --steel-850: #19191e;
+  --steel-800: var(--lg-canvas);
+  --steel-750: var(--lg-surface);
+  --steel-700: var(--lg-border);
+  --steel-650: #302f38;
+  --steel-600: #393842;
+  --steel-550: #494852;
+  --steel-500: #585763;
+  --steel-450: #686673;
+  --steel-400: #7a7786;
+  --steel-350: #8e8b99;
+  --steel-300: var(--lg-muted);
+  --steel-250: #b7b3c2;
+  --steel-200: #c8c4d2;
+  --steel-150: #d9d5e1;
+  --steel-100: var(--lg-text);
+
+  /* Forgejo's dark themes use "dark" for lighter tints of the accent. */
+  --color-primary: var(--lg-lilac);
+  --color-primary-contrast: var(--lg-sidebar);
+  --color-primary-dark-1: #d1bffc;
+  --color-primary-dark-2: #d9c9fc;
+  --color-primary-dark-3: #e2d7ff;
+  --color-primary-dark-4: #e9e0ff;
+  --color-primary-dark-5: #efe9ff;
+  --color-primary-dark-6: #f5f0ff;
+  --color-primary-dark-7: #faf8ff;
+  --color-primary-light-1: #b59ae9;
+  --color-primary-light-2: #a98ae2;
+  --color-primary-light-3: #a083d5;
+  --color-primary-light-4: #7356a9;
+  --color-primary-light-5: #523e74;
+  --color-primary-light-6: #412f60;
+  --color-primary-light-7: #302344;
+  --color-primary-hover: var(--color-primary-dark-1);
+  --color-primary-active: var(--color-primary-light-1);
+  --color-primary-alpha-10: color-mix(in srgb, var(--lg-lilac) 10%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, var(--lg-lilac) 20%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, var(--lg-lilac) 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, var(--lg-lilac) 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, var(--lg-lilac) 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, var(--lg-lilac) 60%, transparent);
+  --color-primary-alpha-70: color-mix(in srgb, var(--lg-lilac) 70%, transparent);
+  --color-primary-alpha-80: color-mix(in srgb, var(--lg-lilac) 80%, transparent);
+  --color-primary-alpha-90: color-mix(in srgb, var(--lg-lilac) 90%, transparent);
+  --color-secondary-alpha-10: #36353e1a;
+  --color-secondary-alpha-20: #36353e33;
+  --color-secondary-alpha-30: #36353e4d;
+  --color-secondary-alpha-40: #36353e66;
+  --color-secondary-alpha-50: #36353e80;
+  --color-secondary-alpha-60: #36353e99;
+  --color-secondary-alpha-70: #36353eb3;
+  --color-secondary-alpha-80: #36353ecc;
+  --color-secondary-alpha-90: #36353ee6;
+  --color-accent: var(--lg-lilac);
+  --color-small-accent: var(--lg-selected);
+  --color-highlight-fg: var(--lg-lilac);
+  --color-highlight-bg: var(--lg-selected);
+  --color-selection-bg: #614d83;
+  --color-selection-fg: #fff;
+
+  /* Semantic roles are also explicit where the visual hierarchy matters. */
+  --color-body: var(--lg-canvas);
+  --color-text: var(--lg-text);
+  --color-text-dark: #faf8ff;
+  --color-text-light-2: #bcb8c8;
+  --color-text-light-3: var(--lg-muted);
+  --color-secondary: var(--lg-border);
+  --color-secondary-bg: var(--lg-surface);
+  --color-nav-bg: var(--lg-sidebar);
+  --color-nav-hover-bg: var(--steel-650);
+  --color-secondary-nav-bg: var(--lg-canvas);
+  --color-header-wrapper: var(--lg-sidebar);
+  --color-header-wrapper-transparent: #15151900;
+  --color-footer: var(--lg-sidebar);
+  --color-box-header: #292931;
+  --color-box-body: var(--lg-surface);
+  --color-box-body-highlight: var(--steel-650);
+  --color-card: var(--lg-surface);
+  --fancy-card-bg: var(--lg-surface);
+  --fancy-card-border: var(--lg-border);
+  --color-menu: var(--lg-surface);
+  --color-active: var(--lg-selected);
+  --color-hover: #3b3946;
+  --color-button: #302f39;
+  --color-light-border: #ffffff21;
+  --color-label-bg: var(--steel-650);
+  --color-label-bg-alt: #484254;
+  --color-input-background: var(--lg-canvas);
+  --color-input-border: #54525f;
+  --color-input-border-hover: #807a90;
+  --color-placeholder-text: var(--lg-muted);
+  --color-caret: var(--lg-lilac);
+  --color-reaction-active-bg: var(--lg-selected);
+  --color-reaction-hover-bg: #493c60;
+  --color-overlay-backdrop: #101015ad;
+  --color-tooltip-bg: #101014;
+  --color-tooltip-text: var(--lg-text);
+
+  /* Code, reviews, project boards and Actions logs */
+  --color-code-bg: var(--lg-sidebar);
+  --color-markup-code-block: var(--lg-sidebar);
+  --color-markup-code-inline: var(--steel-650);
+  --color-editor-line-highlight: var(--lg-selected);
+  --color-expand-button: var(--steel-650);
+  --color-project-board-bg: var(--steel-850);
+  --color-console-bg: var(--lg-sidebar);
+  --color-console-fg: var(--lg-text);
+  --color-console-fg-subtle: var(--lg-muted);
+  --color-console-border: var(--lg-border);
+  --color-console-active-bg: var(--lg-selected);
+  --color-console-menu-bg: var(--lg-surface);
+  --color-console-menu-border: var(--steel-550);
+}
+
+/* Keep Forgejo's mobile, fluid and full-width layouts intact. */
+@media (min-width: 1200px) {
+  .page-content .ui.ui.ui.container:not(.fluid) {
+    --container-width: var(--lg-content-width);
+  }
+
+  .flex-container > .flex-container-nav {
+    width: var(--lg-sidebar-width);
+  }
+
+  #navbar {
+    padding-inline: calc(var(--page-margin-x) - 8px);
+  }
+}
+
+.page-content :is(h1, h2, h3).ui.header,
+.repo-header .flex-item-title,
+.user-setting-content > .ui.header {
+  letter-spacing: -.018em;
+  font-weight: var(--font-weight-semibold);
+}
+
+.repo-header > .flex-item {
+  flex: 1 1 max-content;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repo-header .flex-item .flex-item-main {
+  flex: 1 1 auto;
+}
+
+.flex-list > .flex-item {
+  padding-block: var(--lg-row-padding);
+}
+
+/* Navigation. Leave stacking and overflow to Forgejo's menu components. */
+body {
+  background-image: radial-gradient(ellipse 75% 22rem at 12% 0, #c5aff50b, transparent);
+  background-repeat: no-repeat;
+}
+
+#navbar {
+  background-image: linear-gradient(110deg, #c5aff511, transparent 42%, #ffffff05);
+  box-shadow: var(--lg-highlight);
+}
+
+#navbar .ui.menu > .item {
+  border-radius: var(--lg-control-radius);
+}
+
+#navbar .ui.menu > .active.item,
+.flex-container-nav .ui.vertical.menu > .active.item {
+  background: var(--lg-selected);
+  color: var(--lg-lilac);
+  font-weight: var(--font-weight-semibold);
+}
+
+.secondary-nav .ui.secondary.pointing.menu .overflow-menu-items > .active.item {
+  color: var(--lg-lilac);
+  border-bottom-color: currentColor;
+  background-color: var(--lg-selected);
+  border-start-start-radius: var(--lg-control-radius);
+  border-start-end-radius: var(--lg-control-radius);
+}
+
+.flex-container-nav > .ui.vertical.menu {
+  padding: .45rem;
+  background: var(--lg-sidebar);
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-highlight);
+}
+
+.flex-container-nav .ui.vertical.menu > .item {
+  border-radius: var(--lg-control-radius);
+  padding: .8rem 1rem;
+}
+
+.flex-container-nav .ui.vertical.menu > a.item::before {
+  background: transparent;
+}
+
+.flex-container-nav .ui.vertical.menu > .header.item {
+  color: var(--lg-muted);
+  background-color: transparent;
+  font-size: .9rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Controls. Preserve the shared edges of grouped buttons and action inputs. */
+.ui.button:where(:not(.attached, .circular, .labeled, .buttons > *, .action.input > *, .labeled.button > *)),
+.ui.buttons,
+.ui.input:not(.action, .labeled) > input,
+.ui.form .field > input:is([type=text], [type=email], [type=password], [type=search], [type=url], [type=number], :not([type])),
+.ui.form .field > textarea,
+.ui.form .field > .ui.selection.dropdown:not(.active) {
+  border-radius: var(--lg-control-radius);
+}
+
+:root .button.primary:not(.basic, .disabled, :disabled) {
+  font-weight: var(--font-weight-semibold);
+  background-image: linear-gradient(#ffffff18, transparent);
+}
+
+form input[type=checkbox] {
+  border-radius: 4px;
+}
+
+form input[type=checkbox]:checked::after {
+  background: var(--color-primary-contrast);
+}
+
+:root :is(.ui.button, .button, .ui.dropdown, button, summary, a[href], input, textarea, select):focus-visible {
+  outline: 2px solid var(--lg-lilac);
+  outline-offset: 2px;
+}
+
+.ui.menu .item:focus-visible,
+#navbar .item:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Panels, settings and file lists. Round only the outside of attached stacks. */
+.ui.segment:not(.attached, .basic, .segments > *),
+.ui.segments,
+.ui.card,
+.ui.cards > .card,
+.ui.table:not(.attached, .basic) {
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-shadow);
+}
+
+.ui.top.attached.header,
+.ui.top.attached.segment:not(:only-child) {
+  border-radius: var(--lg-panel-radius) var(--lg-panel-radius) 0 0;
+  box-shadow: var(--lg-highlight);
+}
+
+.ui.attached.segment:is(.bottom, :last-child, :has(+ .ui.top.attached.header)):not(.top) {
+  border-radius: 0 0 var(--lg-panel-radius) var(--lg-panel-radius);
+}
+
+.user-setting-content > .ui.attached.segment,
+.user-setting-content > .ui.attached.header {
+  padding-inline: var(--lg-panel-padding);
+}
+
+.user-setting-content > .ui.attached.segment {
+  padding-block: var(--lg-panel-padding);
+}
+
+.ui.table:not(.attached) > thead > tr:first-child > th:first-child,
+#repo-files-table:not(.code-search + *) .commit-list > td:first-child {
+  border-start-start-radius: calc(var(--lg-panel-radius) - 1px);
+}
+
+.ui.table:not(.attached) > thead > tr:first-child > th:last-child,
+#repo-files-table:not(.code-search + *) .commit-list > td:last-child {
+  border-start-end-radius: calc(var(--lg-panel-radius) - 1px);
+}
+
+#repo-files-table > tbody > tr:last-child > td {
+  --border-radius: calc(var(--lg-panel-radius) - 1px);
+}
+
+.repository.file.list #repo-files-table tr:not(.commit-list):hover {
+  background-color: var(--color-primary-alpha-10);
+}
+
+.repository.file.list #repo-files-table td.age,
+.repository.file.list #repo-files-table td.message {
+  color: var(--lg-muted);
+}
+
+.repository.file.list .code-search {
+  --border-radius: var(--lg-panel-radius);
+}
+
+/* Issues, Markdown and code. Keep the editor's own size and scroll rules. */
+.repository.view.issue .comment-list .comment .comment-container {
+  --border-radius: var(--lg-control-radius);
+  background-color: var(--lg-surface);
+  box-shadow: var(--lg-shadow);
+}
+
+.combo-markdown-editor .markdown-toolbar-button,
+.markup pre {
+  border-radius: var(--border-radius);
+}
+
+.combo-markdown-editor .markdown-toolbar-button:hover {
+  background-color: var(--color-hover);
+}
+
+.ui.form .combo-markdown-editor textarea.markdown-text-editor {
+  background-color: var(--lg-surface);
+  border-radius: var(--lg-control-radius);
+}
+
+.markup blockquote {
+  border-inline-start-color: var(--color-primary-light-3);
+}
+
+.chroma :is(.c, .c1, .ch, .cm) {
+  color: var(--lg-muted);
+}
+
+.CodeMirror .CodeMirror-selected {
+  background: var(--lg-selected) !important;
+}
+
+/* Floating surfaces. Keep solid backgrounds unless blur is available. */
+.ui.modal,
+dialog {
+  border-radius: var(--lg-dialog-radius);
+  box-shadow: var(--lg-floating-shadow);
+}
+
+.ui.modal > .header {
+  border-radius: var(--lg-dialog-radius) var(--lg-dialog-radius) 0 0;
+}
+
+.ui.modal > .actions {
+  border-radius: 0 0 var(--lg-dialog-radius) var(--lg-dialog-radius);
+}
+
+details.dropdown > .content,
+.ui.dropdown:not(.selection) > .menu,
+.tippy-box[data-theme="menu"] {
+  background-color: var(--lg-surface);
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-floating-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  details.dropdown > .content,
+  .ui.dropdown:not(.selection) > .menu,
+  .tippy-box[data-theme="menu"],
+  .repository .diff-detail-box {
+    background-color: color-mix(in srgb, var(--lg-surface) var(--lg-glass-opacity), transparent);
+    -webkit-backdrop-filter: var(--lg-glass-filter, saturate(135%) blur(var(--lg-blur)));
+    backdrop-filter: var(--lg-glass-filter, saturate(135%) blur(var(--lg-blur)));
+  }
+
+  dialog::backdrop {
+    background-color: var(--color-overlay-backdrop);
+    -webkit-backdrop-filter: var(--lg-glass-filter, blur(6px));
+    backdrop-filter: var(--lg-glass-filter, blur(6px));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root {
+    --lg-glass-opacity: 100%;
+    --lg-glass-filter: none;
+    --color-overlay-backdrop: #101015ed;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #navbar .item,
+  .flex-container-nav .ui.vertical.menu > a.item,
+  .combo-markdown-editor .markdown-toolbar-button {
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+}
